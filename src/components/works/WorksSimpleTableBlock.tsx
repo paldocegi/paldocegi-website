@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import type { WorkBlock } from "@/content/works";
+import useInViewOnce from "@/components/works/useInViewOnce";
+
+type SimpleTableBlock = Extract<WorkBlock, { type: "simple-table" }>;
+
+function CheckMark({ checked, active }: { checked?: boolean; active: boolean }) {
+  const isOn = !!checked && active;
+
+  return (
+    <div className="flex justify-center">
+      <span
+        className={[
+          "inline-flex h-[20px] w-[20px] items-center justify-center rounded-full text-[12px] font-bold leading-none transition-all duration-300 ease-out md:h-5 md:w-5",
+          isOn
+            ? "scale-100 bg-[#2563EB] text-white opacity-100"
+            : checked
+              ? "scale-75 bg-[#F3F4F6] text-[#D1D5DB] opacity-40"
+              : "scale-100 bg-[#F3F4F6] text-[#D1D5DB] opacity-100",
+        ].join(" ")}
+      >
+        ✓
+      </span>
+    </div>
+  );
+}
+
+function SimpleTableRow({
+  row,
+  idx,
+  isLast,
+  onVisible,
+  active,
+}: {
+  row: SimpleTableBlock["rows"][number];
+  idx: number;
+  isLast: boolean;
+  onVisible: (idx: number) => void;
+  active: boolean;
+}) {
+  const { ref, visible } = useInViewOnce(0.55);
+
+  useEffect(() => {
+    if (visible) {
+      onVisible(idx);
+    }
+  }, [visible, idx, onVisible]);
+
+  return (
+    <div
+      ref={ref}
+      className={[
+        "grid grid-cols-[1.3fr_64px] items-center px-3 py-2.5 md:grid-cols-[1.8fr_140px] md:px-6 md:py-4",
+        !isLast ? "border-b border-black/20" : "",
+      ].join(" ")}
+    >
+      <p className="pr-2 text-[12px] leading-[1.6] text-[#111827] md:pr-4 md:text-[15px] md:leading-[1.7]">
+        {row.label}
+      </p>
+      <CheckMark checked={row.checked} active={active} />
+    </div>
+  );
+}
+
+export default function WorksSimpleTableBlock({ block }: { block: SimpleTableBlock }) {
+  const meta = block.meta ?? [];
+
+  const [seenRows, setSeenRows] = useState<number[]>([]);
+  const seenSet = useMemo(() => new Set(seenRows), [seenRows]);
+
+  const handleRowVisible = (idx: number) => {
+    setSeenRows((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+  };
+
+  return (
+    <div>
+      <h3 className="text-[18px] font-bold tracking-tight text-[#111827] md:text-[24px]">
+        ▪ {block.title}
+      </h3>
+
+      {meta.length > 0 && (
+        <div className="mt-4 overflow-hidden rounded-2xl border border-black/20 bg-white md:mt-5">
+          {meta.map((item, idx) => (
+            <div
+              key={`${item.label}-${idx}`}
+              className={[
+                "grid grid-cols-[84px_1fr] items-center gap-2 px-4 py-2.5 md:grid-cols-[160px_1fr] md:gap-4 md:px-6 md:py-4",
+                idx !== meta.length - 1 ? "border-b border-black/20" : "",
+              ].join(" ")}
+            >
+              <p className="text-[12px] font-bold leading-[1.35] text-[#111827] md:text-[17px]">
+                {item.label}
+              </p>
+              <p className="whitespace-pre-line text-[12px] leading-[1.65] text-[#111827] md:text-[15px] md:leading-[1.75]">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-4 overflow-hidden rounded-2xl border border-black/20 bg-white md:mt-5">
+        <div className="grid grid-cols-[1.3fr_64px] items-center border-b border-black/20 bg-[#F3F4F6] px-3 py-2.5 text-center md:grid-cols-[1.8fr_140px] md:px-6 md:py-4">
+          {block.columns.map((col, idx) => (
+            <div
+              key={col}
+              className={[
+                "text-[12px] font-bold tracking-tight leading-[1.35] text-[#111827] md:text-[17px] md:leading-[1.5]",
+                idx === 0 ? "text-left" : "break-keep",
+              ].join(" ")}
+            >
+              {col}
+            </div>
+          ))}
+        </div>
+
+        <div>
+          {block.rows.map((row, idx) => (
+            <SimpleTableRow
+              key={`${row.label}-${idx}`}
+              row={row}
+              idx={idx}
+              isLast={idx === block.rows.length - 1}
+              onVisible={handleRowVisible}
+              active={!!row.checked && seenSet.has(idx)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
