@@ -60,9 +60,9 @@ export default function AboutCertificationSection({ item }: { item: Certificatio
             {item.legalSections.map((section) => (
               <div
                 key={section.title}
-                className="md:bg-transparent md:p-0 rounded-xl bg-[#FAFAFA] px-4 py-4"
+                className="md:bg-transparent md:p-0 rounded-xl bg-[#FAFAFA] px-4 py-4 break-keep [overflow-wrap:anywhere]"
               >
-                <h3 className="text-[15px] font-semibold leading-[1.6] tracking-tight text-[#111827] md:text-[20px]">
+                <h3 className="text-balance text-[15px] font-semibold leading-[1.6] tracking-tight text-[#111827] md:text-[20px]">
                   {section.title}
                 </h3>
 
@@ -70,9 +70,20 @@ export default function AboutCertificationSection({ item }: { item: Certificatio
                   {section.description}
                 </p>
 
-                <p className="mt-3 text-[13px] font-medium leading-[1.7] tracking-[-0.01em] text-[#6B7280] md:mt-0 md:text-[15px]">
-                  • {section.penalty}
-                </p>
+                <ul className="mt-3 list-disc space-y-1 pl-4 text-[13px] font-medium leading-[1.7] tracking-[-0.01em] text-[#6B7280] md:mt-0 md:text-[15px]">
+                  {section.notes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+                {"details" in section && (
+                  <ul className="mt-1 space-y-1 pl-4 text-[13px] font-medium leading-[1.7] tracking-[-0.01em] text-[#6B7280] md:text-[15px]">
+                    {section.details.map((detail) => (
+                      <li key={detail} className="flex gap-2 before:content-['-']">
+                        {detail}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
