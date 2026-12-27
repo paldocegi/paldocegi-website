@@ -1,0 +1,6 @@
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .markers > li {
+    opacity: var(--reveal);
+    transform: translateY(calc((var(--reveal) - 1) * 10px));
+  }
+}

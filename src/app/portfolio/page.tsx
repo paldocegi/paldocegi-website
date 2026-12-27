@@ -1,19 +1,22 @@
 // src/app/portfolio/page.tsx
 
+import PortfolioClientsSection from "@/components/portfolio/PortfolioClientsSection";
 import { PORTFOLIO } from "@/content/portfolio";
 
 export default function PortfolioPage() {
   return (
-    <main className="w-full">
+    <>
+      <PortfolioClientsSection item={PORTFOLIO.clients} />
+
       {/* Hero */}
       <section className="w-full px-6 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold text-[color:var(--color-accent)]">
             {PORTFOLIO.hero.eyebrow}
           </p>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">
             {PORTFOLIO.hero.title}
-          </h1>
+          </h2>
           <p className="mt-5 max-w-2xl text-base leading-7 text-black/60 md:text-lg">
             {PORTFOLIO.hero.description}
           </p>
@@ -60,6 +63,6 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }
