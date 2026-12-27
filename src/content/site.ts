@@ -1,4 +1,5 @@
 // src/content/site.ts
+import { CONTACT } from "@/content/contact";
 
 export const SITE = {
   brand: { name: "팔도세기냉열" },
@@ -137,7 +138,7 @@ export const SITE = {
           key: "inquiry",
           icon: "/images/nav-cards/contact/contact_icon.png",
           text: "[일반 문의 / 사업 제휴 / 견적 문의]",
-          href: "https://docs.google.com/forms/d/e/1FAIpQLSePoiqT42wxi0N-lnW8UdGMJ19P3CP3V67Tg8KAMyxqrO9WUA/viewform?usp=dialog",
+          href: CONTACT.sections.inquiry.cta.href,
         },
         {
           key: "location",

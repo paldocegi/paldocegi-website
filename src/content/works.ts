@@ -13,15 +13,15 @@ export const WORKS = {
           title: "일반정비",
           meta: [
             {
-              label: "점검 목적",
+              label: "정비 목적",
               value: "냉방 효율 향상 및 전기료 절감",
             },
             {
-              label: "점검 주기",
+              label: "정비 주기",
               value: "매년",
             },
           ],
-          columns: ["점검항목", "고압 터보냉동기", "저압 터보냉동기"],
+          columns: ["정비 항목", "고압 터보냉동기", "저압 터보냉동기"],
           rows: [
             { label: "응축기 및 증발기 튜브 세관 (브러싱)", left: true, right: true },
             { label: "수실(Water Box) 내부 부식 점검 및 청소", left: true, right: true },
@@ -44,15 +44,15 @@ export const WORKS = {
           title: "정밀정비 (Overhaul)",
           meta: [
             {
-              label: "점검 목적",
+              label: "정비 목적",
               value: "기계 자체의 수명 연장 및 사고 방지",
             },
             {
-              label: "점검 주기",
+              label: "정비 주기",
               value: "가동 시간 기준 (25,000 ~ 30,000시간)",
             },
           ],
-          columns: ["점검항목", "고압 터보냉동기", "저압 터보냉동기"],
+          columns: ["정비 항목", "고압 터보냉동기", "저압 터보냉동기"],
           rows: [
             { label: "압축기(Compressor) 완전 분해 및 내부 세척", left: true, right: true },
             { label: "임펠러(Impeller) 균열 및 마모 상태 정밀 점검", left: true, right: true },
@@ -84,28 +84,22 @@ export const WORKS = {
           title: "일반정비 및 정밀정비",
           meta: [
             {
-              label: "점검 목적",
-              subLabel: "일반정비",
-              value: "냉방 효율 향상 및 전기료 절감",
+              label: "일반 정비",
+              items: [
+                { label: "정비 목적", value: "냉방 효율 향상 및 전기료 절감" },
+                { label: "정비 주기", value: "매년" },
+              ],
             },
             {
-              label: "점검 목적",
-              subLabel: "정밀정비",
-              value: "기계 자체의 수명 연장 및 사고 방지",
-            },
-            {
-              label: "점검 주기",
-              subLabel: "일반정비",
-              value: "매년",
-            },
-            {
-              label: "점검 주기",
-              subLabel: "정밀정비",
-              value: "가동 시간 기준 (20,000시간~25,000시간)",
+              label: "정밀 정비",
+              items: [
+                { label: "정비 목적", value: "기계 자체의 수명 연장 및 사고 방지" },
+                { label: "정비 주기", value: "가동 시간 기준 (20,000 ~ 25,000시간)" },
+              ],
             },
           ],
 
-          columns: ["점검항목", "일반정비", "정밀정비"],
+          columns: ["정비 항목", "일반정비", "정밀정비"],
 
           rows: [
             { label: "열교환기(응축기/증발기) 튜브 기계식 세관", left: true, right: true },
@@ -144,16 +138,15 @@ export const WORKS = {
           title: "일반정비",
           meta: [
             {
-              label: "점검 목적",
-              value:
-                "당해 연도 운전 효율 향상 및 가동 안정성 확보\n- 연료비(가스, 증기) 및 전기료 절감\n- 냉동 능력 저하 방지\n- 결정(Crystallization) 사고 예방",
+              label: "정비 목적",
+              value: "당해 연도 운전 효율 향상 및 가동 안정성 확보",
             },
             {
-              label: "점검 주기",
+              label: "정비 주기",
               value: "매년",
             },
           ],
-          columns: ["점검항목", "흡수식 냉동기", "흡수식 냉온수기"],
+          columns: ["정비 항목", "흡수식 냉동기", "흡수식 냉온수기"],
           rows: [
             { label: "추기 장치(Purge) 및 진공 펌프 오일 점검", left: true, right: true },
             { label: "증발기/응축기 튜브 기계식 세관 (브러싱)", left: true, right: true },
@@ -171,7 +164,17 @@ export const WORKS = {
         {
           type: "split-table",
           title: "정밀정비 (Overhaul)",
-          columns: ["점검항목", "흡수식 냉동기", "흡수식 냉온수기"],
+          meta: [
+            {
+              label: "정비 목적",
+              value: "기계 자체의 수명 연장 및 결정 해정",
+            },
+            {
+              label: "정비 주기",
+              value: "가동 시간 기준 (30,000 ~ 40,000 시간)",
+            },
+          ],
+          columns: ["정비 항목", "흡수식 냉동기", "흡수식 냉온수기"],
           rows: [
             { label: "흡수액/냉매 순환펌프 분해 정비 및 베어링 교체", left: true, right: true },
             {
@@ -205,11 +208,15 @@ export const WORKS = {
           title: "일반정비",
           meta: [
             {
-              label: "점검 주기",
+              label: "정비 목적",
+              value: "원활한 열교환 환경 조성 및 냉동기 효율 지원",
+            },
+            {
+              label: "정비 주기",
               value: "매년",
             },
           ],
-          columns: ["점검항목", "냉각탑"],
+          columns: ["정비 항목", "냉각탑"],
           rows: [
             { label: "냉각탑 하부 수조(Basin) 이물질 제거 및 청소", checked: true },
             { label: "산수기(Sprinkler) 회전 상태 및 노즐 막힘 점검", checked: true },
@@ -229,11 +236,15 @@ export const WORKS = {
           title: "정밀정비 (Overhaul)",
           meta: [
             {
-              label: "점검 주기",
+              label: "정비 목적",
+              value: "구조적 안정성 확보 및 냉각 성능의 근본적 회복",
+            },
+            {
+              label: "정비 주기",
               value: "3~5년",
             },
           ],
-          columns: ["점검항목", "냉각탑"],
+          columns: ["정비 항목", "냉각탑"],
           rows: [
             { label: "충진재(Filler) 전량 교체 또는 정밀 화학 세정", checked: true },
             { label: "송풍기 모터 분해 점검 및 베어링 교체", checked: true },

@@ -17,7 +17,7 @@ export const CONTACT = {
       inquiryLabel: "일반 문의 / 사업 제휴 / 견적 문의",
       cta: {
         label: "문의하기",
-        href: "https://docs.google.com/forms/d/e/1FAIpQLSePoiqT42wxi0N-lnW8UdGMJ19P3CP3V67Tg8KAMyxqrO9WUA/viewform?usp=dialog",
+        href: "https://pf.kakao.com/_bMNCX",
         target: "_blank",
       },
     },

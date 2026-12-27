@@ -126,25 +126,39 @@ export default function WorksMergedTableBlock({ block }: { block: MergedTableBlo
 
       {meta.length > 0 && (
         <div className="mt-4 overflow-hidden rounded-2xl border border-black/20 bg-white md:mt-5">
-          {meta.map((item, idx) => (
-            <div
-              key={`${item.label}-${item.subLabel ?? ""}-${idx}`}
-              className={[
-                "grid grid-cols-[84px_84px_1fr] items-center gap-2 px-4 py-2.5 md:grid-cols-[160px_140px_1fr] md:gap-4 md:px-6 md:py-4",
-                idx !== meta.length - 1 ? "border-b border-black/20" : "",
-              ].join(" ")}
-            >
-              <p className="text-[12px] font-bold leading-[1.35] text-[#111827] md:text-[17px] md:leading-[1.5]">
-                {item.label}
-              </p>
-              <p className="text-[12px] font-bold leading-[1.35] text-[#111827] md:text-[17px] md:leading-[1.5]">
-                {item.subLabel}
-              </p>
-              <p className="whitespace-pre-line text-[12px] leading-[1.65] text-[#111827] md:text-[15px] md:leading-[1.75]">
-                {item.value}
-              </p>
-            </div>
-          ))}
+          <table
+            aria-label={block.title}
+            className="w-full table-fixed text-[12px] leading-[1.35] text-[#111827] md:text-[17px] md:leading-[1.5]"
+          >
+            <colgroup>
+              <col className="w-[72px] md:w-[184px]" />
+              <col className="w-[68px] md:w-[156px]" />
+              <col />
+            </colgroup>
+            {meta.map((group) => (
+              <tbody key={group.label} className="border-b border-black/20 last:border-0">
+                {group.items.map((item, idx) => (
+                  <tr key={item.label} className="border-b border-black/20 last:border-0">
+                    {idx === 0 && (
+                      <th
+                        scope="rowgroup"
+                        rowSpan={group.items.length}
+                        className="border-r border-black/20 text-center align-middle font-bold"
+                      >
+                        {group.label}
+                      </th>
+                    )}
+                    <th scope="row" className="pl-2 text-left font-bold md:pl-6">
+                      {item.label}
+                    </th>
+                    <td className="py-2.5 pr-3 leading-[1.65] break-keep md:py-4 md:pr-6 md:text-[15px] md:leading-[1.75]">
+                      {item.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
         </div>
       )}
 
