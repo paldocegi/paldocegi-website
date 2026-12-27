@@ -42,9 +42,9 @@ export default function AboutOrganizationSection({ item }: { item: OrganizationS
                       <Image
                         src={department.icon}
                         alt=""
-                        width={60}
-                        height={55}
-                        className="h-auto w-9 object-contain md:w-[60px]"
+                        width={70}
+                        height={70}
+                        className="h-auto w-[42px] object-contain md:w-[70px]"
                       />
                     </div>
                     <h4 className="mt-3 text-base font-bold md:mt-6 md:text-[22px]">

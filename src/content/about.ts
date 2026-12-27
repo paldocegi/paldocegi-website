@@ -65,22 +65,22 @@ export const ABOUT = {
       departments: [
         {
           title: "경영관리",
-          icon: "/images/about/organization-management.png",
+          icon: "/images/about/organization-management.svg",
           description: "재무 / 회계 / 구매",
         },
         {
           title: "영업",
-          icon: "/images/about/organization-sales.png",
+          icon: "/images/about/organization-sales.svg",
           description: "터보 / 스크류 냉동기\n흡수식 냉동기 / 냉온수기\n냉각탑 외",
         },
         {
           title: "품질",
-          icon: "/images/about/organization-quality.png",
+          icon: "/images/about/organization-quality.svg",
           description: "공무 / 설계 / 실사",
         },
         {
           title: "공사",
-          icon: "/images/about/organization-construction.png",
+          icon: "/images/about/organization-construction.svg",
           description: "Public / Private",
         },
       ],
