@@ -1,5 +1,31 @@
 // src/content/portfolio.ts
 
+// 각 설비 폴더의 01.jpg부터 순서대로 같은 작업 설명을 묶어 관리한다.
+function galleryPhotos(
+  folder: string,
+  groups: { count: number; caption: string }[],
+  portraitNumbers: number[] = [],
+) {
+  return groups
+    .flatMap(({ count, caption }) => Array<string>(count).fill(caption))
+    .map((caption, index) => ({
+      src: `/images/portfolio/${folder}/${String(index + 1).padStart(2, "0")}.jpg`,
+      caption,
+      portrait: portraitNumbers.includes(index + 1),
+    }));
+}
+
+export const galleryText = {
+  total: (count: number) => `총 ${count}장`,
+  position: (current: number, count: number) => `(${count}장 중 ${current}번째)`,
+  goTo: (number: number) => `${number}번째 사진 보기`,
+  swipeHint: "사진을 좌우로 밀어서 넘길 수 있습니다.",
+  paginationLabel: "사진 선택",
+  thumbnailsTitle: "전체 사진",
+  showAll: "전체 사진 더보기",
+  thumbnailLabel: (number: number, caption: string) => `${number}번째 사진, ${caption}`,
+};
+
 export const PORTFOLIO = {
   meta: {
     title: "프로젝트 포트폴리오 | LEO Company",
@@ -55,37 +81,71 @@ export const PORTFOLIO = {
     ],
   },
 
-  hero: {
-    eyebrow: "프로젝트 포트폴리오",
-    title: "현장 중심의 기술력",
-    description: "대기업·관공서·발전소 다수 수행 실적",
+  gallery: {
+    eyebrow: "PORTFOLIO",
+    title: ["현장이 증명하는 기술력,", "프로젝트 포트폴리오"],
+    description:
+      "대한민국 전역, 모든 산업 현장이 팔도세기냉열의 포트폴리오입니다. 발전소 · 공공기관 · 철도·교통공사부터 대형 민간 빌딩과 제조 산업 현장까지, 실제 시공 현장의 기록을 소개합니다.",
+    mobileDescription:
+      "발전소 · 공공기관부터 대형 민간 빌딩과 제조 산업 현장까지, 실제 시공 현장의 기록입니다.",
+    categoryLabel: "설비별 시공 사진",
+    viewer: {
+      open: "원본 전체 보기",
+      close: "닫기",
+    },
+    categories: [
+      {
+        title: "고압 터보냉동기",
+        shortTitle: "고압 터보",
+        photos: galleryPhotos("high-pressure", [
+          { count: 7, caption: "고압터보냉동기 정밀분해정비 현장" },
+        ]),
+      },
+      {
+        title: "저압 터보냉동기",
+        shortTitle: "저압 터보",
+        photos: galleryPhotos("low-pressure", [
+          { count: 22, caption: "저압터보냉동기 정밀분해정비 현장" },
+          { count: 7, caption: "저압터보냉동기 증발기, 응축기 튜브 교체 현장" },
+        ]),
+      },
+      {
+        title: "스크류 냉동기",
+        shortTitle: "스크류",
+        photos: galleryPhotos("screw", [
+          { count: 11, caption: "스크류냉동기 정밀분해정비 현장" },
+          { count: 8, caption: "스크류냉동기 교체 현장" },
+        ]),
+      },
+      {
+        title: "흡수식 냉온수기",
+        shortTitle: "흡수식",
+        photos: galleryPhotos("absorption", [
+          { count: 12, caption: "흡수식냉온수기 저온재생기 및 열교환기 교체 현장" },
+          { count: 12, caption: "흡수식냉온수기 이온정제 및 저온재생기 튜브 교체 현장" },
+          { count: 7, caption: "흡수식 냉온수기 열교환기 교체 현장" },
+          { count: 6, caption: "흡수식 냉온수기 교체 현장" },
+        ]),
+      },
+      {
+        title: "냉각탑",
+        shortTitle: "냉각탑",
+        photos: galleryPhotos("cooling-tower", [
+          { count: 12, caption: "냉각탑 교체 현장" },
+        ]),
+      },
+      {
+        title: "종합 공조 · 주변 설비",
+        shortTitle: "종합 공조",
+        photos: galleryPhotos("hvac", [
+          { count: 3, caption: "항온항습기 교체 현장" },
+          { count: 3, caption: "버터플라이밸브 교체 현장" },
+          { count: 4, caption: "보일러 교체 현장" },
+          { count: 4, caption: "송풍기 교체 및 덕트 수정 현장" },
+        ], [12, 13]),
+      },
+    ],
   },
-
-  // ✅ 와꾸용: 나중에 프로젝트가 확정되면 갈아끼우기
-  projects: [
-    {
-      key: "p1",
-      title: "산업용 냉동설비 유지관리",
-      description: "정기 점검 및 긴급 대응 체계 구축",
-      tags: ["유지관리", "긴급대응", "정기점검"],
-      year: "2025",
-    },
-    {
-      key: "p2",
-      title: "냉난방 설비 개선 공사",
-      description: "현장 조건 기반 효율 최적화",
-      tags: ["시공", "개선", "효율"],
-      year: "2024",
-    },
-    {
-      key: "p3",
-      title: "설비 오버홀 및 성능 복원",
-      description: "제조사 무관 정밀 오버홀 수행",
-      tags: ["오버홀", "정밀", "성능복원"],
-      year: "2023",
-    },
-  ],
 } as const;
 
 export type PortfolioContent = typeof PORTFOLIO;
-export type PortfolioProject = (typeof PORTFOLIO.projects)[number];
