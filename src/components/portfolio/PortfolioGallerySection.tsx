@@ -64,7 +64,7 @@ export default function PortfolioGallerySection({ item }: { item: PortfolioConte
         <PortfolioPhotoGallery key={selected.title} photos={selected.photos} viewer={item.viewer} />
 
         <section className="mt-12 md:mt-16" aria-labelledby="field-records-title">
-          <p className="mb-3 text-xs font-bold tracking-[0.2em] text-[#2B6974] md:mb-4 md:text-sm">
+          <p className="mb-3 text-base font-semibold tracking-tight text-[#2563EB] md:mb-4 md:text-lg">
             {fieldRecords.eyebrow}
           </p>
           <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl bg-[#E8F3FB] px-5 py-7 sm:px-8 md:flex-row md:items-center md:justify-between md:py-10 lg:rounded-3xl lg:p-14">
