@@ -1,4 +1,5 @@
 // src/content/portfolio.ts
+import { naverBlogUrl } from "@/content/site";
 
 // 각 설비 폴더의 01.jpg부터 순서대로 같은 작업 설명을 묶어 관리한다.
 function galleryPhotos(
@@ -92,6 +93,13 @@ export const PORTFOLIO = {
     viewer: {
       open: "원본 전체 보기",
       close: "닫기",
+    },
+    fieldRecords: {
+      eyebrow: "FIELD RECORDS",
+      title: "더 많은 현장이 궁금하신가요?",
+      description: "최신 시공 현장과 정비 과정을 블로그에서 계속 업데이트하고 있습니다.",
+      label: "블로그에서 보기",
+      href: naverBlogUrl,
     },
     categories: [
       {

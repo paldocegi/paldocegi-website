@@ -1,6 +1,25 @@
+.animatedCount {
+  display: none;
+}
+
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .markers > li {
-    opacity: var(--reveal);
-    transform: translateY(calc((var(--reveal) - 1) * 10px));
+    animation: reveal 700ms ease-out backwards;
+  }
+
+  .finalCount {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .animatedCount {
+    display: inline;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
   }
 }

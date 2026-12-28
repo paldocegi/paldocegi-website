@@ -1,6 +1,8 @@
 // src/content/site.ts
 import { CONTACT } from "@/content/contact";
 
+export const naverBlogUrl = "https://blog.naver.com/paldocegi";
+
 export const SITE = {
   brand: { name: "팔도세기냉열" },
 
@@ -13,6 +15,7 @@ export const SITE = {
     { key: "about", label: "회사 소개", href: "/about" },
     { key: "works", label: "사업영역", href: "/works" },
     { key: "portfolio", label: "프로젝트 포트폴리오", href: "/portfolio" },
+    { key: "naverBlog", label: "시공 현장 기록 ↗", href: naverBlogUrl, external: true },
     { key: "contact", label: "문의하기", href: "/contact" },
   ],
 
@@ -194,7 +197,7 @@ export const SITE = {
       {
         key: "naverBlog",
         label: "네이버 블로그",
-        href: "https://blog.naver.com/paldocegi",
+        href: naverBlogUrl,
         icon: "/images/footer/naver-blog.png",
       },
     ],

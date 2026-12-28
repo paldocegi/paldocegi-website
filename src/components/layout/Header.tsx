@@ -8,7 +8,23 @@ import { SITE } from "@/content/site";
 export default function Header() {
   const pathname = usePathname();
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const navItems = SITE.nav.map((item) => {
+    const { key, label, href } = item;
+    const external = "external" in item && item.external;
+    const active = !external && (pathname === href || pathname.startsWith(href + "/"));
+
+    return {
+      key,
+      label,
+      active,
+      linkProps: {
+        href,
+        "aria-current": active ? ("page" as const) : undefined,
+        target: external ? "_blank" : undefined,
+        rel: external ? "noopener noreferrer" : undefined,
+      },
+    };
+  });
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white">
@@ -35,19 +51,17 @@ export default function Header() {
       <div className="md:border-t md:border-black/5">
         {/* Desktop Nav */}
         <nav className="mx-auto hidden max-w-6xl items-center gap-10 px-8 py-3 md:flex">
-          {SITE.nav.map((item) => {
-            const active = isActive(item.href);
-
+          {navItems.map(({ key, label, active, linkProps }) => {
             return (
               <Link
-                key={item.key}
-                href={item.href}
+                key={key}
+                {...linkProps}
                 className={[
                   "text-[17px] font-semibold transition-colors duration-200",
                   active ? "text-blue-700" : "text-[#111827] hover:text-blue-700",
                 ].join(" ")}
               >
-                {item.label}
+                {label}
               </Link>
             );
           })}
@@ -57,13 +71,11 @@ export default function Header() {
         <nav className="md:hidden">
           <div className="overflow-x-auto px-4 py-2">
             <div className="flex min-w-max items-center gap-2 whitespace-nowrap pr-6">
-              {SITE.nav.map((item) => {
-                const active = isActive(item.href);
-
+              {navItems.map(({ key, label, active, linkProps }) => {
                 return (
                   <Link
-                    key={item.key}
-                    href={item.href}
+                    key={key}
+                    {...linkProps}
                     className={[
                       "shrink-0 rounded-lg border px-4 py-2 text-sm font-semibold transition-all duration-200",
                       active
@@ -71,7 +83,7 @@ export default function Header() {
                         : "border-[#D1D5DB] bg-white text-[#374151] hover:border-[#D1D5DB] hover:text-[#9CA3AF]",
                     ].join(" ")}
                   >
-                    {item.label}
+                    {label}
                   </Link>
                 );
               })}
