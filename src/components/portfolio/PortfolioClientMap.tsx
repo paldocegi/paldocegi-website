@@ -70,7 +70,7 @@ export default function PortfolioClientMap({ map: mapInfo, capital, regions, cou
                   : "size-[calc(4px+5.8cqw)] bg-[#2062A6] shadow-[0_0_0_1cqw_#205CA633]"
               }`}
             >
-              <span className={`absolute whitespace-nowrap rounded bg-white/80 px-[0.3cqw] ${labelPositions[region.label]} ${isCapital ? "text-[1.15em]" : ""}`}>
+              <span className={`absolute whitespace-nowrap px-[0.3cqw] ${labelPositions[region.label]} ${isCapital ? "text-[1.15em]" : ""}`}>
                 {region.name}
               </span>
               {isCapital ? (
