@@ -28,6 +28,9 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="새 탭에서 열기"
                 className="transition-colors duration-200 hover:text-[#111827]"
               >
                 {link.label}

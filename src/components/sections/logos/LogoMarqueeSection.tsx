@@ -10,6 +10,7 @@ function LogoBadge({ item }: { item: LogoItem }) {
           alt={item.name}
           width={160}
           height={40}
+          unoptimized
           className="h-full w-full object-contain"
         />
       </div>
@@ -32,7 +33,7 @@ function MarqueeRow({
 
   return (
     <div
-      className="overflow-hidden"
+      className="overflow-hidden mix-blend-darken"
       style={{
         WebkitMaskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",
         maskImage: "linear-gradient(to right, transparent, black 4%, black 96%, transparent)",

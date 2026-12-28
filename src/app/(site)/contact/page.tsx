@@ -1,5 +1,3 @@
-// src/app/contact/page.tsx
-
 import ContactInquirySection from "@/components/contact/ContactInquirySection";
 import ContactLocationSection from "@/components/contact/ContactLocationSection";
 
