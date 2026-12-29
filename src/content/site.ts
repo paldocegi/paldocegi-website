@@ -182,8 +182,8 @@ export const SITE = {
     ],
     addresses: [
       { label: "본사", value: headOfficeAddress },
-      { label: "지사", value: "21014 인천광역시 계양구 다남로 249번길 18" },
-      { label: "공장", value: "18574 경기도 화성시 장안면 돌서지길 62-13" },
+      { label: "지사", value: "인천광역시 계양구 다남로 249번길 18" },
+      { label: "공장", value: "경기도 화성시 장안면 돌서지길 62-13" },
     ],
     contacts: [
       { label: "TEL", value: "032-655-7088" },
