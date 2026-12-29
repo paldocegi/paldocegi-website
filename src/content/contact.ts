@@ -8,6 +8,8 @@ type Office = {
   mapHref?: string;
 };
 
+export const headOfficeAddress = "경기도 부천시 원미구 소향로 203, B동 1216호 (중동, 메트로팰리스)";
+
 export const CONTACT = {
   sections: {
     inquiry: {
@@ -27,7 +29,7 @@ export const CONTACT = {
       offices: [
         {
           name: "팔도세기냉열 / 본사",
-          address: "경기도 부천시 원미구 소향로 203, 메트로팰리스1-b동 1216호",
+          address: headOfficeAddress,
           tel: "032-655-7088",
           fax: "032-655-7086",
           mapImage: "/images/contact/location-head-office.png",

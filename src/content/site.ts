@@ -1,5 +1,5 @@
 // src/content/site.ts
-import { CONTACT } from "@/content/contact";
+import { CONTACT, headOfficeAddress } from "@/content/contact";
 
 export const naverBlogUrl = "https://blog.naver.com/paldocegi";
 
@@ -181,7 +181,7 @@ export const SITE = {
       { label: "사업자번호", value: "130-36-98385" },
     ],
     addresses: [
-      { label: "본사", value: "14548 경기도 부천시 원미구 소향로 203, B동 1216호" },
+      { label: "본사", value: headOfficeAddress },
       { label: "지사", value: "21014 인천광역시 계양구 다남로 249번길 18" },
       { label: "공장", value: "18574 경기도 화성시 장안면 돌서지길 62-13" },
     ],
